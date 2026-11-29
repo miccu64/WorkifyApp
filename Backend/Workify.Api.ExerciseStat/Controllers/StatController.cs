@@ -1,9 +1,9 @@
-using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using Workify.Api.ExerciseStat.Models.DTOs;
 using Workify.Api.ExerciseStat.Models.DTOs.Parameters;
 using Workify.Api.ExerciseStat.Services;
 using Workify.Utils.Extensions;
+using Workify.Utils.Utils;
 
 namespace Workify.Api.ExerciseStat.Controllers
 {
@@ -33,7 +33,7 @@ namespace Workify.Api.ExerciseStat.Controllers
             CreateEditStatDtoValidator validator,
             CancellationToken ct)
         {
-            await validator.ValidateAndThrowAsync(dto, ct);
+            ValidationUtils.ThrowIfAny((await validator.ValidateAsync(dto, ct)).ToDictionary());
 
             int userId = User.GetUserId();
 
@@ -46,7 +46,7 @@ namespace Workify.Api.ExerciseStat.Controllers
             CreateEditStatDtoValidator validator,
             CancellationToken ct)
         {
-            await validator.ValidateAndThrowAsync(dto, ct);
+            ValidationUtils.ThrowIfAny((await validator.ValidateAsync(dto, ct)).ToDictionary());
 
             int userId = User.GetUserId();
 

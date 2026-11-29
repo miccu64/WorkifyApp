@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using FluentValidation;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -9,6 +8,8 @@ namespace Workify.Utils.Middlewares
 {
     public class ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionMiddleware> logger)
     {
+        private const string ProblemContentDetail = "application/problem+json";
+
         public async Task Invoke(HttpContext context)
         {
             try
@@ -19,12 +20,10 @@ namespace Workify.Utils.Middlewares
             {
                 throw;
             }
-            catch (ValidationException ex)
+            catch (RequestValidationException ex)
             {
-                // TODO: centralize FluentVal or implement other validation handling
-                const int statusCode = StatusCodes.Status400BadRequest;
-                LogException(context, ex, statusCode);
-                await RespondAsync(context, statusCode, ex.Message);
+                LogException(context, ex, StatusCodes.Status400BadRequest);
+                await RespondValidationErrorAsync(context, ex);
             }
             catch (NotFoundException ex)
             {
@@ -50,7 +49,8 @@ namespace Workify.Utils.Middlewares
             HttpContext context,
             Exception exception,
             int statusCode,
-            LogLevel logLevel = LogLevel.Information)
+            LogLevel logLevel = LogLevel.Information
+        )
         {
             if (!logger.IsEnabled(logLevel))
                 return;
@@ -73,9 +73,10 @@ namespace Workify.Utils.Middlewares
         private static async Task RespondAsync(
             HttpContext context,
             int statusCode,
-            string message)
+            string message
+        )
         {
-            context.Response.ContentType = "application/problem+json";
+            context.Response.ContentType = ProblemContentDetail;
             context.Response.StatusCode = statusCode;
 
             ProblemDetails response = new()
@@ -84,6 +85,26 @@ namespace Workify.Utils.Middlewares
                 Title = GetTitle(statusCode),
                 Detail = message,
                 Type = GetProblemType(statusCode),
+            };
+            await context.Response.WriteAsJsonAsync(response);
+        }
+
+        private static async Task RespondValidationErrorAsync(
+            HttpContext context,
+            RequestValidationException exception)
+        {
+            const int statusCode = StatusCodes.Status400BadRequest;
+
+            context.Response.ContentType = ProblemContentDetail;
+            context.Response.StatusCode = statusCode;
+
+            ValidationProblemDetails response = new()
+            {
+                Status = statusCode,
+                Title = "One or more validation errors occurred.",
+                Detail = exception.Message,
+                Type = GetProblemType(statusCode),
+                Errors = exception.Errors
             };
             await context.Response.WriteAsJsonAsync(response);
         }

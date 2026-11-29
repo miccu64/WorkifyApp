@@ -2,10 +2,10 @@ using MassTransit;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
-using FluentValidation;
 using Workify.Api.Auth.Models.DTOs;
 using Workify.Api.Auth.Services;
 using Workify.Utils.Communication.Contracts;
+using Workify.Utils.Utils;
 
 namespace Workify.Api.Auth.Controllers;
 
@@ -17,7 +17,7 @@ public class AuthController(IAuthService authService, IPublishEndpoint publishEn
     [HttpPost("login")]
     public async Task<IActionResult> Login(LogInDto dto, LogInDtoValidator validator, CancellationToken ct)
     {
-        await validator.ValidateAndThrowAsync(dto, ct);
+        ValidationUtils.ThrowIfAny((await validator.ValidateAsync(dto, ct)).ToDictionary());
 
         try
         {
@@ -33,7 +33,7 @@ public class AuthController(IAuthService authService, IPublishEndpoint publishEn
     [HttpPost("register")]
     public async Task<ActionResult<int>> Register(RegisterDto dto, RegisterDtoValidator validator, CancellationToken ct)
     {
-        await validator.ValidateAndThrowAsync(dto, ct);
+        ValidationUtils.ThrowIfAny((await validator.ValidateAsync(dto, ct)).ToDictionary());
         
         int createdUserId = await authService.RegisterUser(dto, ct);
 
