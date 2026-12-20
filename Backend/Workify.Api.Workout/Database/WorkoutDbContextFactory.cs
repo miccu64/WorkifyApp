@@ -1,17 +1,16 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-namespace Workify.Api.Workout.Database
+namespace Workify.Api.Workout.Database;
+
+internal class WorkoutDbContextFactory : IDesignTimeDbContextFactory<WorkoutDbContext>
 {
-    internal class WorkoutDbContextFactory : IDesignTimeDbContextFactory<WorkoutDbContext>
+    public WorkoutDbContext CreateDbContext(string[] args)
     {
-        public WorkoutDbContext CreateDbContext(string[] args)
-        {
-            DbContextOptionsBuilder<WorkoutDbContext> optionsBuilder = new();
+        DbContextOptions<WorkoutDbContext> options = new DbContextOptionsBuilder<WorkoutDbContext>()
+            .UseNpgsql()
+            .Options;
 
-            optionsBuilder.UseNpgsql("DummyCS");
-
-            return new WorkoutDbContext(optionsBuilder.Options);
-        }
+        return new WorkoutDbContext(options);
     }
 }
