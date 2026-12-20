@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Design;
 
 namespace Workify.Api.ExerciseStat.Database;
 
-internal class StatDbContextFactory : IDesignTimeDbContextFactory<StatDbContext>
+internal class StatDbContextDesignTimeFactory : IDesignTimeDbContextFactory<StatDbContext>
 {
     public StatDbContext CreateDbContext(string[] args)
     {

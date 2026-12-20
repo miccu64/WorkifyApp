@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Design;
 
 namespace Workify.Api.Auth.Database;
 
-internal class AuthDbContextFactory : IDesignTimeDbContextFactory<AuthDbContext>
+internal class AuthDbContextDesignTimeFactory : IDesignTimeDbContextFactory<AuthDbContext>
 {
     public AuthDbContext CreateDbContext(string[] args)
     {
