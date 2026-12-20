@@ -4,7 +4,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace Workify.Api.ExerciseStat.Migrations
+namespace Workify.Api.ExerciseStat.Database.Migrations
 {
     /// <inheritdoc />
     public partial class Init : Migration

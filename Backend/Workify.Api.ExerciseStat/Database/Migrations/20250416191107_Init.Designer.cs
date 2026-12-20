@@ -2,18 +2,21 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using Workify.Api.ExerciseStat.Database;
 
 #nullable disable
 
-namespace Workify.Api.ExerciseStat.Migrations
+namespace Workify.Api.ExerciseStat.Database.Migrations
 {
     [DbContext(typeof(StatDbContext))]
-    partial class StatDbContextModelSnapshot : ModelSnapshot
+    [Migration("20250416191107_Init")]
+    partial class Init
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
