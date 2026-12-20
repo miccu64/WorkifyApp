@@ -11,9 +11,9 @@ namespace Workify.Api.Auth.UnitTests.Tests.DTOsValidatorsTests.LoginDtoValidator
 
         public static TheoryData<string> ProperLogins =>
             [
-                new string('a', 4),
-                new string('a', 31),
-                new string('a', 21)
+                new('a', 4),
+                new('a', 31),
+                new('a', 21)
             ];
 
         [Theory]
@@ -34,7 +34,7 @@ namespace Workify.Api.Auth.UnitTests.Tests.DTOsValidatorsTests.LoginDtoValidator
 
         public static TheoryData<string> WrongLogins =>
             [
-                null,
+                null!,
                 ""
             ];
 

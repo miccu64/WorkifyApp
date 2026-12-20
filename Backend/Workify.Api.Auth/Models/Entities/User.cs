@@ -19,6 +19,9 @@ namespace Workify.Api.Auth.Models.Entities
             builder.Property(e => e.Login).IsRequired().HasMaxLength(31);
             builder.Property(e => e.Email).IsRequired().HasMaxLength(255);
             builder.Property(e => e.HashedPassword).IsRequired().HasMaxLength(255);
+
+            builder.HasIndex(e => e.Login).IsUnique();
+            builder.HasIndex(e => e.Email).IsUnique();
         }
     }
 }
